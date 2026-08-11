@@ -290,6 +290,31 @@ state file:
    purpose is to come back empty. **Nothing is a finding; an error pretending to
    be nothing is a lie you are about to hand to the next session.**
 
+14d. **Before you verify something by TRIGGERING it, ask what the trigger
+   spends.** Most checks here are reads and cost nothing. But the tempting way to
+   prove a fix works is to fire the thing for real — run the job, send the
+   message, process the item — and some of those consume a limited resource on
+   every attempt: a retry budget, a queue position, a rate limit, a one-time
+   token, a credit, a slot that only comes round on a schedule.
+
+   When they do, **testing destroys the thing it was testing**, and it fails in a
+   particularly galling way: the fix is correct, the run proves it, and the proof
+   costs you the item. You then hand over a smaller queue than you inherited and
+   a note explaining that you did it to yourself.
+
+   It is worst at handoff precisely because you are trying to be diligent, and
+   because a second attempt feels free — the first one already "worked", so
+   surely once more to be sure. That is exactly how a three-attempt budget goes
+   in one sitting.
+
+   So before firing anything: **count the attempts it has left, and ask whether a
+   dry path exists** — a mode that does the real work against the real
+   configuration but commits nothing, or a copy of the input to run against. If
+   there isn't one, that absence is itself worth a line in the handoff, because
+   the next session will face the same temptation with fewer attempts left than
+   you had. **And if you must spend a real attempt, spend exactly one, after
+   you have gathered every free piece of evidence you can.**
+
 15. **When the state file says something has NEVER happened, go and look in the
    place that would record it if it had.** "No customer has reviewed yet", "no
    refund has ever been processed", "nothing has been sold", "that job has never
