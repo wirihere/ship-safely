@@ -370,7 +370,28 @@ state file:
    anyone concludes otherwise — the log, table or tag that would show it having
    fired. This costs one query and it is the difference between "quiet because
    there is nothing to do" and "quiet because it is broken", which nothing else
-   in this checklist can tell apart.
+    in this checklist can tell apart.
+
+18. **A task list is a claim about completion — read what each ticked box SAYS,
+    not whether it is ticked.** A box gets ticked for "dealt with this session",
+    and what was dealt with can be a blocked or parked task: the box is ticked,
+    its own text says nothing was done, and the prose handoff says to finish it.
+    A session that trusts the ticks reports "no work" and exits. So before
+    concluding a list is complete, read every ticked item's text for *blocked*,
+    *parked*, *skipped*, *not done*, and reconcile it against the prose handoff
+    and the live system — the live system wins. And when you leave such a list
+    yourself, leave a blocked or parked task **unticked with the reason and what
+    would tick it**; never tick a box to mean "attempted".
+
+19. **A standing command in a checklist can itself be broken — test it once.**
+    "Run X every time" is a claim like any other, and it fails quietly: the
+    command was retired by a tool upgrade, or was written from memory and never
+    existed. Every session that runs it sees the same error, works around it or
+    skips it, and the step is silently switched off for days while the checklist
+    still lists it. So when you verify a handoff, **run each standing command
+    yourself and read its output** — not just its exit code. If it fails, fix the
+    command (or the tool) the same turn and say so; if you cannot, strike the
+    step and say why.
 
 Stale-but-plausible entries are the dangerous ones: a finished task still listed
 as pending, a credential that has been rotated, a value that changed. The next
