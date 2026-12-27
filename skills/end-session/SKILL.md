@@ -75,7 +75,21 @@ state file:
    more. Before writing "X is unhealthy", verify the underlying thing
    independently. If the alarm is wrong, say so in the handoff and fix or flag
    the alarm — **a permanently-failing check is a safety net that has been
-   switched off without anyone deciding to.**
+       switched off without anyone deciding to.**
+
+6a. **Before you report that something broke a rule, re-read the rule from its
+    source, in full.** A check you run by hand is only as right as the law it
+    applies, and the confident false alarm usually comes from a rule remembered
+    rather than read: a limit applied from memory, a later section of the policy
+    never opened, an exception its owner added the same day. The count is then
+    honest, the law is stale, and the owner is told they broke their own rule —
+    which makes them doubt every later alarm from the same source. So before you
+    write "over the limit", "not allowed" or "against policy" anywhere, open the
+    rule's home document and read all of it, searching for the exception words
+    ("on top of", "extra", "except", "never count"). **And if a false alarm has
+    already gone out, correct it to the same person, in the same channel, as soon
+    as you find it** — a correction that lives only in a file leaves the wrong
+    claim standing with the one person who acts on it.
 
 7. **Check what is actually DEPLOYED against what you committed — and check
    whether anyone else committed while you worked.** Deploying ships everything
