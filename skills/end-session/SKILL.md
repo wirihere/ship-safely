@@ -129,9 +129,20 @@ state file:
    using.** Two further things this teaches, both learned the expensive way:
    stopping the wrapper you launched does not necessarily stop the server
    process it spawned, so check the port again after killing something; and
-   never kill a process by port alone — confirm from its command line that it
-   is yours, because the one you are about to take down may be the other
-   session's.
+    never kill a process by port alone — confirm from its command line that it
+    is yours, because the one you are about to take down may be the other
+    session's.
+
+    **And "another session" includes work on a machine you are not sitting
+    at.** A job started over a remote shell, a container, a scheduled task on
+    a server — none of them show in the local process list, so "nobody else
+    is writing" checked only locally says nothing about the store that
+    matters. Before you conclude you are alone with a shared resource, list
+    processes **where the work happens** (the server, the container), not
+    only where you are typing. A remote-shell call that has been hanging far
+    longer than its command should take is often exactly such a job: the
+    call stays open while its background child runs.
+
 
 10. **A freshly deployed system can lie to you for a few minutes.** Caches,
    CDNs and edge networks serve the previous copy while a rollout propagates,
