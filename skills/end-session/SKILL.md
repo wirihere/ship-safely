@@ -256,6 +256,15 @@ state file:
    and confirm the new text is there and the old text is gone. **One line of
    output saying "changed" is not evidence. The changed file is.**
 
+   **And never hand-type an identifier that a later step must match.** An id or
+   name copied by eye drops or swaps a character often enough to matter, and it
+   fails silently in every step after it: the fix matches no row, a list of
+   "known items" quietly stops covering what it claims to, and a check reports
+   the same old fault as a new one. Read identifiers from the system's own
+   output, move them by tool or script rather than by keyboard, and check each
+   against the format the system uses (its length, its allowed characters)
+   before it goes into a handoff, a fix list or a command.
+
 14c. **Two ways a deliberate break lies to you, and both look like a pass.**
    Step 14 says to break it on purpose and watch it go red. That is right, but
    the watching has two failure modes of its own:
