@@ -74,8 +74,19 @@ state file:
    have been failing for a while, which is exactly why nobody looks at it any
    more. Before writing "X is unhealthy", verify the underlying thing
    independently. If the alarm is wrong, say so in the handoff and fix or flag
-   the alarm — **a permanently-failing check is a safety net that has been
-       switched off without anyone deciding to.**
+    the alarm — **a permanently-failing check is a safety net that has been
+        switched off without anyone deciding to.**
+
+    **The same goes for a fault reported by ANOTHER AGENT, SESSION OR JOB** — a
+    "this has vanished" note, a count, a close-out summary in a shared file. It
+    is that agent's claim about the system, read through its own query, and
+    that query is often narrower than the thing: it matched three ids where the
+    rows sat on four, it filtered on a date format the data does not use, it
+    read before the last write landed. The note reads exactly like a finding
+    because it sits in the same file as your own. Re-read the thing with your
+    own query before you repeat it to the owner or into the state file — and
+    where it was wrong, correct it in the place the NEXT reader will meet it,
+    not only in your own report.
 
 6a. **Before you report that something broke a rule, re-read the rule from its
     source, in full.** A check you run by hand is only as right as the law it
