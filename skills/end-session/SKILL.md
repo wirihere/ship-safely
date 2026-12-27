@@ -346,8 +346,22 @@ state file:
    configuration but commits nothing, or a copy of the input to run against. If
    there isn't one, that absence is itself worth a line in the handoff, because
    the next session will face the same temptation with fewer attempts left than
-   you had. **And if you must spend a real attempt, spend exactly one, after
-   you have gathered every free piece of evidence you can.**
+    you had. **And if you must spend a real attempt, spend exactly one, after
+    you have gathered every free piece of evidence you can.**
+
+14e. **A check that asks "is X running?" will match the checker itself.** A
+    process list searched for a script's name, a command line, or any string
+    that also appears in your own query returns the shell running that query —
+    and prints a confident "RUNNING" for something that is not. It always fails
+    in the alarming direction, and the cost lands on whatever decision hung on
+    the answer: a "writer alive, don't touch the queue" that was really just
+    your own probe, a "job still going" for a job that finished hours ago.
+    **Name the thing by what it IS, not by a string you typed:** filter on the
+    process name as well as the command line (a script run by an interpreter
+    never shows up as a shell), and exclude your own process id explicitly.
+    Then look at what matched — name, start time, full command — before
+    believing either answer; a list whose only row is your own probe is a
+    "no", and a list with no rows might be a query that never ran.
 
 15. **When the state file says something has NEVER happened, go and look in the
    place that would record it if it had.** "No customer has reviewed yet", "no
