@@ -168,6 +168,20 @@ state file:
     longer than its command should take is often exactly such a job: the
     call stays open while its background child runs.
 
+    **And "another session" includes the OWNER, working by hand or through a
+    live agent on the same shared DATA store** — a queue, a schedule, a
+    database — not only a code checkout. A store can be rewritten between two
+    of your reads and nothing in a process list will tell you: the write took
+    a second and the writer is idle again. So judge every write you are about
+    to make on its own. A single row, guarded by its key AND its current
+    state, cannot collide destructively with anyone — make it, and tell the
+    owner in the same breath. A DELETE, or any change to a row the other
+    writer moved in the last hour, can wait until the store is quiet; and
+    when the owner is reachable, a one-line message naming the default action
+    beats acting on top of their live work. What you must never do is decide
+    from a read taken before their rewrite — a handoff written against a
+    shared store is stale the moment a live session is seen.
+
 
 10. **A freshly deployed system can lie to you for a few minutes.** Caches,
    CDNs and edge networks serve the previous copy while a rollout propagates,
