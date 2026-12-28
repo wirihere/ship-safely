@@ -168,6 +168,14 @@ state file:
     longer than its command should take is often exactly such a job: the
     call stays open while its background child runs.
 
+    **And a remote call that cannot authenticate does not fail — it waits.** A
+    typed remote-shell command given a key file that is missing or misnamed
+    falls back to asking for a password, and in an unattended session nobody
+    answers: the call sits on the prompt until a timeout kills it, taking every
+    command queued behind it with it. Keep remote calls to one per line, and
+    pass the client's "no prompts" option (batch mode) so a missing key fails in
+    a second instead of hanging for minutes.
+
     **And "another session" includes the OWNER, working by hand or through a
     live agent on the same shared DATA store** — a queue, a schedule, a
     database — not only a code checkout. A store can be rewritten between two
@@ -359,6 +367,16 @@ state file:
     yesterday's location is right about the wrong place — and a confident "it
     is gone" told to the owner is a false alarm that makes them doubt every
     later alarm from the same source.
+
+    **And a DATE filter is in the store's timezone, not yours.** A query for
+    "everything from today" runs against timestamps stored in the server's or
+    the database's convention — usually UTC — so in any zone ahead of it the
+    filter silently starts hours into the local day and drops the morning. No
+    error, no warning: a shorter list that reads as "nothing happened yet
+    today". Before you trust a date-bounded count, look at the FIRST row of the
+    result and ask whether the earliest record you know exists is in it; and
+    when the store's zone is unknown, bound by a wide margin (a day or two back)
+    and narrow in code afterwards.
 
 14d. **Before you verify something by TRIGGERING it, ask what the trigger
    spends.** Most checks here are reads and cost nothing. But the tempting way to
