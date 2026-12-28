@@ -347,7 +347,18 @@ state file:
    count you already know is not zero, or select the row without the filter first
    and read its real column names. Do this especially for the queries whose whole
    purpose is to come back empty. **Nothing is a finding; an error pretending to
-   be nothing is a lie you are about to hand to the next session.**
+       be nothing is a lie you are about to hand to the next session.**
+
+    **And "not found" can mean "moved", not "gone."** A table, a file, a folder
+    or a channel that was there yesterday and answers "does not exist" today may
+    have been relocated by its owner between your reads — into another database,
+    another path, another account. The query ran, the error is honest, and it is
+    your picture of where the thing lives that is stale. Before you report a
+    loss, read the owner's CURRENT instructions (their script, config or note)
+    for where it lives now, and point the probe there. A probe written against
+    yesterday's location is right about the wrong place — and a confident "it
+    is gone" told to the owner is a false alarm that makes them doubt every
+    later alarm from the same source.
 
 14d. **Before you verify something by TRIGGERING it, ask what the trigger
    spends.** Most checks here are reads and cost nothing. But the tempting way to
