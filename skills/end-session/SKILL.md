@@ -190,6 +190,15 @@ state file:
     from a read taken before their rewrite — a handoff written against a
     shared store is stale the moment a live session is seen.
 
+    **And a repo you do not own can carry a secret in plain sight.** A git
+    remote's address often has a token inside the URL
+    (`https://user:token@host/…`), so `git remote -v`, `git config --list`
+    or printing `.git/config` writes that credential straight into your
+    session log — which every later session reads. Before printing any
+    config, ask whether a credential could be embedded in it: read only the
+    host and path, or redact anything between `//` and `@` before it reaches
+    the screen. If one has already been printed, say so to the owner and
+    never copy the value into any file.
 
 10. **A freshly deployed system can lie to you for a few minutes.** Caches,
    CDNs and edge networks serve the previous copy while a rollout propagates,
