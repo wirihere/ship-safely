@@ -514,6 +514,13 @@ longer safe — "this code is not deployed" when it now is, "this job has no
 payment record" when it now has one. A stale warning is more dangerous than a
 stale fact, because it is written to be obeyed.
 
+20. **If a rule changed this session, change it everywhere a scheduled job or
+    other agent reads it — before that job's next run.** An unattended job keeps
+    obeying its own copy of the old rule, sees your change as a fault, and
+    "repairs" it overnight. List every job that writes to the thing you changed,
+    correct each one's instructions and any task already queued for it, and put
+    its first run under the new rule in the handoff as the first thing to check.
+
 ## What the handoff must contain
 
 - **Current state.** What is deployed, what version, when. What is running.
