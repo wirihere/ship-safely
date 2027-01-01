@@ -65,6 +65,21 @@ state file:
    running fine — and it survives handoff after handoff, because each one copies
    the claim rather than re-measuring it.
 
+   **And tell "ran and failed" apart from "never ran" before you call either one
+   a fault.** A job that fired and died leaves a record with a start and nothing
+   after it; a job that never fired leaves no record at all. Both read as a
+   missing run, and they need opposite repairs: the first is the job's, the
+   second is almost always the machine's — it was asleep, off, on battery, or
+   nobody was signed in, and many runners refuse to start in those states by
+   design. Read the machine's own record for that slot (power source, sleep and
+   resume, boot and shutdown events) before writing "dead" or "broken" down,
+   and say which of the two it was. A dead job needs a repair; a sleeping
+   machine needs its owner — and a handoff that mixes them sends the next
+   session chasing a fault that is not there. Then check what the missed run
+   *owed*: one that fills only the nearest slots may have had nothing to do
+   because they were already filled, and that is a different message to its
+   owner than "your output is missing".
+
 6. **Ask whether a failing alarm is telling the truth before you repeat it.** A
    monitor, health check or test that reports a problem is a claim, not a fact.
    Two things make that claim wrong in opposite directions, and both are common
