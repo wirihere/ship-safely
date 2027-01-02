@@ -502,9 +502,17 @@ state file:
    excluding the rest. Then say plainly in the handoff whether silence is the
    **expected** outcome for now, and name the specific thing to look at before
    anyone concludes otherwise — the log, table or tag that would show it having
-   fired. This costs one query and it is the difference between "quiet because
-   there is nothing to do" and "quiet because it is broken", which nothing else
+    fired. This costs one query and it is the difference between "quiet because
+    there is nothing to do" and "quiet because it is broken", which nothing else
     in this checklist can tell apart.
+
+    **And for a job whose first real run is still ahead, read what its first
+    pick will be, by name.** Nothing has been produced yet, so "last run OK"
+    proves only that it starts. Walk its input in the order the job chooses
+    from it (file order, queue order) and name the record the first run will
+    act on. A placeholder survives every shape check — a `tbc@` address, a
+    "TODO" row, a sample entry each looks valid to a format test — and goes
+    out the door first, because nobody put a real one in front of it.
 
 18. **A task list is a claim about completion — read what each ticked box SAYS,
     not whether it is ticked.** A box gets ticked for "dealt with this session",
