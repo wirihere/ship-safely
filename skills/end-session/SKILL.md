@@ -347,12 +347,20 @@ state file:
      was never watching. Distinct from "matched nothing" (14a) and it fails the
      same reassuring way. **Confirm the break landed where you meant** — read
      the changed lines, not just the exit code.
-   * **The break CRASHES the harness instead of failing a check.** An
-     uncaught error aborts the run, so every check after it never executes and
-     no red line prints at all. Depending on how you read the output that looks
-     like a pass, or like an unrelated environment problem. A break that kills
-     the run has told you nothing about the check you were testing. Make the
-     check catch its own failure and report it as red.
+    * **The break CRASHES the harness instead of failing a check.** An
+      uncaught error aborts the run, so every check after it never executes and
+      no red line prints at all. Depending on how you read the output that looks
+      like a pass, or like an unrelated environment problem. A break that kills
+      the run has told you nothing about the check you were testing. Make the
+      check catch its own failure and report it as red.
+    * **The planted faults all catch, and the real data still goes red.** A
+      check that skips a whole category can carry a lookup table short of a
+      LAWFUL value for years, because nothing ever reads that row: the skip
+      sends those cases elsewhere. Change what the check skips over and the
+      planted-fault test passes while the real data flags correct rows as
+      faults. So when you change a check, prove it with two numbers, not one:
+      exactly the planted count on the broken copy, and exactly zero on the
+      real thing.
 
    And the mirror image, which is just as costly: **a check that goes red on
    CORRECT code**. The usual cause is a check matching prose — a comment or
