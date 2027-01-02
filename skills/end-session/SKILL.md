@@ -535,6 +535,17 @@ state file:
     command (or the tool) the same turn and say so; if you cannot, strike the
     step and say why.
 
+19a. **A standing DESCRIPTION of someone else's screen breaks the same way, and
+    quieter.** A route written as "open the page and take the X links" quotes a
+    button, menu or notice name as the screen showed it last time, and sites
+    relabel and redesign without warning. Nothing errors: the step still runs,
+    the name matches nothing, and the empty result reads as "there was nothing
+    to read". So when a route brings back less than it did last time, or
+    nothing, **check the names against the live screen before concluding the
+    source went quiet** — open the real page and compare each name the route
+    relies on with what is there now. Where one has changed, correct the state
+    file the same turn and date the correction.
+
 Stale-but-plausible entries are the dangerous ones: a finished task still listed
 as pending, a credential that has been rotated, a value that changed. The next
 session has no reason to doubt them.
